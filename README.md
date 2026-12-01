@@ -59,7 +59,7 @@ Or clone and run `uv sync`, then point your client at `.venv/bin/discord-mcp` (W
 | `DISCORD_TOKEN` | Bot token for a single profile named `default` |
 | `DISCORD_GUILD_ID` | Default server for that profile (optional when the bot is in one server) |
 | `DISCORD_MCP_CONFIG` | Path to a JSON file with several bot profiles (below) |
-| `DISCORD_MCP_DEFAULT_PROFILE` | Which profile tools use when `bot` is omitted |
+| `DISCORD_MCP_DEFAULT_PROFILE` | Which profile tools use when `bot` is omitted (`none` = every call must pass `bot`) |
 | `DISCORD_MCP_READ_ONLY` | `1` = register read tools only |
 | `DISCORD_MCP_TOOLSETS` | Comma list of toolsets to load (default `all`; `core` always loads) |
 | `DISCORD_MCP_DENY_TOOLS` | Comma list of tool names never to register (e.g. `ban_add,guild_leave`) |

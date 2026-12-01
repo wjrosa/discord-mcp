@@ -122,6 +122,11 @@ class Config:
                 guild_id=os.environ.get("DISCORD_GUILD_ID") or None,
             )
         override = os.environ.get("DISCORD_MCP_DEFAULT_PROFILE")
+        self.require_bot = (override or "").lower() == "none"
+        if self.require_bot:
+            # Several bots and no safe default: every call must name its bot.
+            self.default = None
+            return
         if override and override in self.profiles:
             self.default = override
         if not self.default or self.default not in self.profiles:
@@ -133,6 +138,8 @@ class Config:
             raise ConfigError("No Discord bot configured. Set DISCORD_TOKEN or DISCORD_MCP_CONFIG." +
                               (f" Broken profiles: {hint}" if hint else ""))
         key = name or self.default
+        if key is None and getattr(self, "require_bot", False):
+            raise ConfigError(f"pass `bot` (no default bot here); profiles: {sorted(self.profiles)}")
         if key not in self.profiles:
             if key in self.errors:
                 raise ConfigError(f"profile {key!r} is broken: {self.errors[key]}")
