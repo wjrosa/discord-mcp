@@ -55,9 +55,11 @@ def tool(toolset: str, *, write: bool = False, destructive: bool = False, idempo
         enabled = "all" in _TOOLSETS or toolset in _TOOLSETS or toolset == "core"
         if not enabled or name in _DENY or (write and READ_ONLY and not mixed):
             return fn
+        # All four hints are explicit booleans on every tool (some directories reject a missing hint).
+        # A read-only tool never destroys anything and repeating it changes nothing.
         ann = ToolAnnotations(title=title, readOnlyHint=not write,
-                              destructiveHint=destructive if write else None,
-                              idempotentHint=idempotent if write else None, openWorldHint=True)
+                              destructiveHint=destructive if write else False,
+                              idempotentHint=idempotent if write else True, openWorldHint=True)
         REGISTERED[name] = toolset
 
         @functools.wraps(fn)

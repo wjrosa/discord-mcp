@@ -84,3 +84,18 @@ def test_tools_registered():
     assert len(REGISTERED) >= 100
     for must in ("messages_read", "link_open", "forum_threads", "thread_close", "ask_buttons", "discord_api"):
         assert must in REGISTERED
+
+
+def test_every_tool_has_all_four_hints():
+    import asyncio
+
+    from discord_mcp.server import mcp
+
+    tools = asyncio.run(mcp.list_tools())
+    assert len(tools) >= 100
+    for t in tools:
+        a = t.annotations
+        for hint in ("read_only_hint", "destructive_hint", "idempotent_hint", "open_world_hint"):
+            assert isinstance(getattr(a, hint), bool), f"{t.name}: {hint} is {getattr(a, hint)!r}"
+        if a.read_only_hint:
+            assert a.destructive_hint is False and a.idempotent_hint is True, t.name

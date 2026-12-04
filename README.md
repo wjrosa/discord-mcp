@@ -22,7 +22,7 @@ staff notifications, approvals) and is tested against live servers.
 - **Safe by default.**
   - `DISCORD_MCP_READ_ONLY=1` removes every write tool.
   - Profiles can be read-only, and `DISCORD_MCP_TOOLSETS` / `DISCORD_MCP_DENY_TOOLS` trim the tool list.
-  - Destructive tools carry MCP `destructiveHint`.
+  - Every tool declares all four MCP hints (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`), so clients can ask before a write.
   - `messages_purge` and `members_prune` default to a dry run.
   - `reason` goes to the server's audit log.
   - Tokens and webhook URLs are never printed unless you ask (`reveal_url`).
